@@ -1,0 +1,150 @@
+/* ==========================================================
+   Layan Chamalka portfolio: custom styles on top of Bootstrap 5
+   1. Theme tokens (CSS variables)   4. Timeline and lists
+   2. Base and navigation            5. Cards
+   3. Hero                           6. Accessibility and motion
+   ========================================================== */
+
+/* 1. Theme tokens: colours borrow iCET's navy, blue and green */
+:root {
+  --ink: #101a3d;
+  --paper: #f6f7fb;
+  --surface: #ffffff;
+  --accent: #1a3fb8;
+  --accent-ink: #ffffff;
+  --lime: #8ad23a;
+  --line: rgba(16, 26, 61, 0.14);
+  --font-head: 'Fraunces', Georgia, serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --ease: 0.25s ease;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+}
+[data-bs-theme='dark'] {
+  --ink: #e9edff;
+  --paper: #0b1126;
+  --surface: #121a36;
+  --accent: #86a6ff;
+  --accent-ink: #0b1126;
+  --lime: #9be564;
+  --line: rgba(233, 237, 255, 0.16);
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+}
+
+/* 2. Base and navigation */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { line-height: 1.65; }
+h1, h2, h3, .navbar-brand { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 2rem; }
+a { color: var(--accent); }
+.section { padding: 5.5rem 0; }
+.section + .section { border-top: 1px solid var(--line); }
+
+.site-nav {
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-nav .navbar-brand, .site-nav .nav-link { color: var(--ink); transition: color var(--ease); }
+.site-nav .nav-link:hover { color: var(--accent); }
+.site-nav .nav-link.active {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline 2px var(--lime);
+  text-underline-offset: 0.5em;
+}
+
+.btn-accent {
+  --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-color: var(--accent-ink);
+  --bs-btn-hover-bg: var(--ink); --bs-btn-hover-border-color: var(--ink); --bs-btn-hover-color: var(--paper);
+  --bs-btn-active-bg: var(--ink); --bs-btn-active-border-color: var(--ink); --bs-btn-active-color: var(--paper);
+}
+.btn-outline-accent {
+  --bs-btn-color: var(--accent); --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent); --bs-btn-hover-border-color: var(--accent); --bs-btn-hover-color: var(--accent-ink);
+  --bs-btn-active-bg: var(--accent); --bs-btn-active-border-color: var(--accent); --bs-btn-active-color: var(--accent-ink);
+}
+
+/* 3. Hero: the single orchestrated entrance on the page */
+.hero { min-height: 100svh; padding: 6rem 0 4rem; }
+.hero h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: 1; margin-bottom: 1rem; }
+.hero .role { font-family: var(--font-head); font-size: clamp(1.25rem, 2.5vw, 1.6rem); color: var(--accent); }
+.hero .lead { max-width: 36rem; }
+.hero-copy > * { animation: rise 0.8s ease both; }
+.hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.24s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.36s; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+.portrait {
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid var(--ink);
+  box-shadow: 0.8rem 0.8rem 0 var(--lime);
+}
+
+/* 4. Timeline (CSS Grid), facts and list rows */
+.facts { display: grid; grid-template-columns: 7rem 1fr; margin: 0; }
+.facts dt, .facts dd { padding: 0.85rem 0; border-bottom: 1px solid var(--line); margin: 0; }
+.facts dt { font-weight: 600; }
+
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li {
+  display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 1.5rem;
+  position: relative; padding: 0 0 2.25rem 2rem;
+}
+.timeline li::before {
+  content: ''; position: absolute; top: 0.45rem; left: calc(-0.45rem - 1px);
+  width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: var(--lime); border: 2px solid var(--paper);
+}
+.timeline time { font-weight: 600; color: var(--accent); }
+.timeline h3 { font: 600 1.15rem var(--font-body); margin: 0 0 0.25rem; }
+.timeline p { margin: 0; max-width: 40rem; }
+
+.skill-group { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.skill-group h3 { font-size: 1.25rem; }
+.skill-group ul { list-style: none; padding: 0; margin: 0; }
+.skill-group li { padding: 0.3rem 0; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.rows time { white-space: nowrap; color: var(--accent); font-weight: 600; }
+.contact-list li { padding: 0.2rem 0; font-size: 1.1rem; }
+
+/* 5. Cards: large for featured projects, compact for repositories */
+.project-card, .repo-card {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+.project-card { padding: 2rem; border-radius: 1.5rem; }
+.repo-card { padding: 1.25rem; border-radius: 0.5rem; text-decoration: none; color: var(--ink); }
+.project-card:hover, .repo-card:hover {
+  transform: translateY(-4px); border-color: var(--accent);
+  box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; }
+.tag { border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.7rem; font-size: 0.85rem; list-style: none; }
+.modal-content { background: var(--surface); }
+
+/* 6. Accessibility and motion */
+.skip-link { position: absolute; left: -999px; top: 0.5rem; z-index: 2000; background: var(--accent); color: var(--accent-ink); padding: 0.5rem 1rem; border-radius: 0.5rem; }
+.skip-link:focus { left: 0.5rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 575.98px) {
+  .section { padding: 4rem 0; }
+  .timeline li, .facts { grid-template-columns: 1fr; }
+  .facts dt { border-bottom: 0; padding-bottom: 0; }
+  .rows li { flex-direction: column; gap: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
